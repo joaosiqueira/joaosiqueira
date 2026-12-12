@@ -1,7 +1,7 @@
-"""Gera os SVGs do README do perfil (versões clara e escura).
+"""Builds the profile README SVGs (light and dark).
 
-Uso: python3 scripts/build.py
-Saída: assets/*.svg
+Usage: python3 scripts/build.py
+Output: assets/*.svg (stats come from scripts/stats.py)
 """
 
 import math
@@ -36,12 +36,12 @@ CLASS_COLOR = {
     SAVANNA: "#5fb35f",
 }
 CLASS_LABEL = [
-    (FOREST, "floresta"),
-    (PASTURE, "pastagem"),
-    (SOY, "agricultura"),
-    (SECONDARY, "vegetação secundária"),
-    (WATER, "água"),
-    (URBAN, "área urbana"),
+    (FOREST, "forest"),
+    (PASTURE, "pasture"),
+    (SOY, "agriculture"),
+    (SECONDARY, "secondary vegetation"),
+    (WATER, "water"),
+    (URBAN, "urban area"),
 ]
 
 
@@ -152,7 +152,7 @@ def header(theme):
         f'<g font-family="{MONO}" font-size="13" fill="{t["muted"]}" letter-spacing="1.5">'
         f'<circle cx="86" cy="104" r="4" fill="{t["accent"]}">'
         f'<animate attributeName="opacity" values="1;0.25;1" dur="2.4s" repeatCount="indefinite"/></circle>'
-        f'<text x="100" y="109">BELÉM · PA   1°27′S  48°30′W</text></g>'
+        f'<text x="100" y="109">BELÉM · BRAZIL   1°27′S  48°30′W</text></g>'
     )
     parts.append(
         f'<text x="80" y="188" font-family="{SANS}" font-size="68" font-weight="700" '
@@ -160,8 +160,8 @@ def header(theme):
     )
     parts.append(
         f'<g font-family="{SANS}" font-size="21" fill="{t["muted"]}">'
-        f'<text x="82" y="234">Engenheiro ambiental. Sensoriamento remoto,</text>'
-        f'<text x="82" y="263">Earth Engine e dados geoespaciais em larga escala.</text></g>'
+        f'<text x="82" y="234">Environmental engineer working on remote sensing,</text>'
+        f'<text x="82" y="263">Earth Engine and geospatial data at scale.</text></g>'
     )
     parts.append(f'<rect x="82" y="296" width="44" height="3" rx="1.5" fill="{t["accent"]}"/>')
     parts.append(
@@ -228,7 +228,7 @@ def header(theme):
         )
     parts.append(
         f'<text x="{gx}" y="{gy - 20}" font-family="{MONO}" font-size="13" letter-spacing="1.5" '
-        f'fill="{t["muted"]}">USO E COBERTURA DA TERRA</text>'
+        f'fill="{t["muted"]}">LAND USE AND LAND COVER</text>'
     )
 
     # Legenda
@@ -240,7 +240,7 @@ def header(theme):
             f'<text x="{lx + 16}" y="{ly}" font-family="{MONO}" font-size="11" fill="{t["muted"]}">{label}</text>'
         )
 
-    return svg(W, H, "".join(parts), "João Siqueira, engenheiro ambiental")
+    return svg(W, H, "".join(parts), "João Siqueira, environmental engineer")
 
 
 # ---------------------------------------------------------------------------
@@ -316,8 +316,8 @@ def orbit_art():
         [("Map", "#e6edf3"), (".addLayer", "#d2a8ff"), ("(y2024, vis, ", "#e6edf3"), ("'2024'", "#a5d6ff"), (");", "#e6edf3")],
         [("Map", "#e6edf3"), (".centerObject", "#d2a8ff"), ("(belem, ", "#e6edf3"), ("9", "#79c0ff"), (");", "#e6edf3")],
         [],
-        [("// legenda com nomes das classes", "#6b7682")],
-        [("orbit", "#e6edf3"), (".legend", "#d2a8ff"), ("(", "#e6edf3"), ("'cobertura'", "#a5d6ff"), (");", "#e6edf3")],
+        [("// legend with class names", "#6b7682")],
+        [("orbit", "#e6edf3"), (".legend", "#d2a8ff"), ("(", "#e6edf3"), ("'land cover'", "#a5d6ff"), (");", "#e6edf3")],
     ]
     cy = y0 + 46
     for i, toks in enumerate(code):
@@ -341,7 +341,7 @@ def orbit_art():
     # painel de legenda
     lx, ly = mx + mw - 120, my + h - 104
     p.append(f'<rect x="{lx}" y="{ly}" width="108" height="92" rx="6" fill="#0b0f14" opacity="0.92" stroke="#26303a"/>')
-    p.append(f'<text x="{lx + 10}" y="{ly + 17}" font-family="{MONO}" font-size="9.5" fill="#e6edf3">cobertura</text>')
+    p.append(f'<text x="{lx + 10}" y="{ly + 17}" font-family="{MONO}" font-size="9.5" fill="#e6edf3">land cover</text>')
     for i, (cls, label) in enumerate(CLASS_LABEL[:4]):
         short = label.split()[0]
         p.append(f'<rect x="{lx + 10}" y="{ly + 27 + i * 15}" width="8" height="8" rx="2" fill="{CLASS_COLOR[cls]}"/>'
@@ -385,16 +385,16 @@ def trajectories_art(theme):
         return s
 
     rows = [
-        ("perda sem alternância", "loss", "#d4271e"),
-        ("perda com alternância", "loss_alt", "#e8743b"),
-        ("ganho sem alternância", "gain", "#1f8d49"),
-        ("ganho com alternância", "gain_alt", "#7dc975"),
-        ("alternância, perda antes", "alt_loss", "#c27ba0"),
-        ("alternância, ganho antes", "alt_gain", "#8f7cd6"),
-        ("presença estável", "stable_p", "#4d8fe0"),
-        ("ausência estável", "stable_a", "#8b949e"),
+        ("loss without alternation", "loss", "#d4271e"),
+        ("loss with alternation", "loss_alt", "#e8743b"),
+        ("gain without alternation", "gain", "#1f8d49"),
+        ("gain with alternation", "gain_alt", "#7dc975"),
+        ("all alternation, loss first", "alt_loss", "#c27ba0"),
+        ("all alternation, gain first", "alt_gain", "#8f7cd6"),
+        ("stable presence", "stable_p", "#4d8fe0"),
+        ("stable absence", "stable_a", "#8b949e"),
     ]
-    lab_w = 200
+    lab_w = 206
     cw = (w - lab_w - 28) / n
     for j, (label, kind, color) in enumerate(rows):
         ry = y0 + 22 + j * 22
@@ -420,11 +420,11 @@ def trajectories_art(theme):
 def stack(theme):
     t = THEMES[theme]
     groups = [
-        ("SENSORIAMENTO", ["Earth Engine", "Sentinel-2", "Landsat", "MapBiomas"]),
-        ("NUVEM", ["Cloud Storage", "BigQuery", "Compute Engine", "COG", "STAC"]),
-        ("LINGUAGENS", ["Python", "TypeScript", "JavaScript", "SQL"]),
+        ("REMOTE SENSING", ["Earth Engine", "Sentinel-2", "Landsat", "MapBiomas"]),
+        ("CLOUD", ["Cloud Storage", "BigQuery", "Compute Engine", "COG", "STAC"]),
+        ("LANGUAGES", ["Python", "TypeScript", "JavaScript", "SQL"]),
         ("WEB", ["NestJS", "React", "MapLibre", "PostgreSQL"]),
-        ("3D E LIDAR", ["PDAL", "COPC", "3D Tiles", "Potree", "Blender"]),
+        ("3D &amp; LIDAR", ["PDAL", "COPC", "3D Tiles", "Potree", "Blender"]),
     ]
     W = 1200
     H = 30 + len(groups) * 46
@@ -440,7 +440,7 @@ def stack(theme):
                 f'<text x="{x + w / 2}" y="{y + 18.5}" text-anchor="middle" font-family="{SANS}" font-size="14" fill="{t["text"]}">{it}</text>'
             )
             x += w + 10
-    return svg(W, H, "".join(p), "Ferramentas")
+    return svg(W, H, "".join(p), "Toolkit")
 
 
 def footer(theme):
@@ -462,9 +462,9 @@ def footer(theme):
         f'<clipPath id="fc"><rect x="0" y="0" width="{W}" height="80"/></clipPath>'
         f'<g clip-path="url(#fc)">{"".join(waves)}</g>'
         f'<text x="{W / 2}" y="108" text-anchor="middle" font-family="{MONO}" font-size="12" letter-spacing="1.8" '
-        f'fill="{t["muted"]}">BELÉM DO PARÁ, ONDE O GUAMÁ ENCONTRA A BAÍA DO GUAJARÁ</text>'
+        f'fill="{t["muted"]}">BELÉM, PARÁ · WHERE THE GUAMÁ RIVER MEETS GUAJARÁ BAY</text>'
     )
-    return svg(W, H, body, "Belém do Pará")
+    return svg(W, H, body, "Belém, Pará")
 
 
 def main():
@@ -472,25 +472,25 @@ def main():
     for theme in THEMES:
         files = {
             "header": header(theme),
-            "section-projetos": divider(theme, "01", "EM DESTAQUE"),
-            "section-stack": divider(theme, "02", "FERRAMENTAS"),
-            "section-stats": divider(theme, "03", "NO GITHUB"),
+            "section-featured": divider(theme, "01", "FEATURED"),
+            "section-toolkit": divider(theme, "02", "TOOLKIT"),
+            "section-github": divider(theme, "03", "ON GITHUB"),
             "card-orbit": card_frame(
                 theme,
                 "Orbit for Earth Engine",
                 [
-                    "Transforma o Code Editor do Earth Engine num ambiente moderno:",
-                    "temas, abas, legendas, medição, gráficos e gestão de tarefas.",
+                    "Turns the Earth Engine Code Editor into a modern workspace:",
+                    "themes, tabs, legends, measuring tools, charts and tasks.",
                 ],
                 ["userscript", "javascript", "earth engine"],
                 orbit_art(),
             ),
             "card-trajectories": card_frame(
                 theme,
-                "Trajetórias de uso da terra",
+                "Land use trajectories in Brazil",
                 [
-                    "Quatro décadas de mudança no Brasil, pixel a pixel, com o",
-                    "MapBiomas Coleção 10. Código e dashboard do artigo.",
+                    "Four decades of land change, pixel by pixel, with MapBiomas",
+                    "Collection 10. Code and dashboard for the paper.",
                 ],
                 ["earth engine", "python", "1985–2024"],
                 trajectories_art(theme),
