@@ -462,7 +462,7 @@ def footer(theme):
         f'<clipPath id="fc"><rect x="0" y="0" width="{W}" height="80"/></clipPath>'
         f'<g clip-path="url(#fc)">{"".join(waves)}</g>'
         f'<text x="{W / 2}" y="108" text-anchor="middle" font-family="{MONO}" font-size="12" letter-spacing="1.8" '
-        f'fill="{t["muted"]}">BELÉM, PARÁ · WHERE THE GUAMÁ RIVER MEETS GUAJARÁ BAY</text>'
+        f'fill="{t["muted"]}">BELÉM DO PARÁ, ONDE O GUAMÁ ENCONTRA A BAÍA DO GUAJARÁ</text>'
     )
     return svg(W, H, body, "Belém, Pará")
 

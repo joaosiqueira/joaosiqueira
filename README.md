@@ -47,5 +47,5 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-  <img src="assets/footer-light.svg" width="100%" alt="Belém, Pará, where the Guamá River meets Guajará Bay">
+  <img src="assets/footer-light.svg" width="100%" alt="Belém do Pará, onde o Guamá encontra a baía do Guajará">
 </picture>
