@@ -1,46 +1,57 @@
-### Olá, eu sou o João 👋
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="João Siqueira. Engenheiro ambiental em Belém/PA, trabalhando com sensoriamento remoto, Earth Engine e dados geoespaciais em larga escala.">
+</picture>
 
-Engenheiro ambiental em Belém/PA. Trabalho com sensoriamento remoto e dados geoespaciais em larga escala: mapeamento de uso e cobertura da terra com o [MapBiomas](https://mapbiomas.org), pipelines no Google Earth Engine e na Google Cloud, LiDAR e as ferramentas que deixam tudo isso mais fácil de usar.
+<br>
 
-- 🛰️ Google Earth Engine, Sentinel-2, Landsat e séries temporais de cobertura da terra
-- ☁️ Processamento em nuvem: Cloud Storage, BigQuery, VMs spot, COG e STAC
-- 🌳 Nuvens de pontos LiDAR: COPC, 3D Tiles e Potree
-- 🛠️ Ferramentas e plataformas web para quem trabalha com mapas
-
-### 🔭 Projetos em destaque
-
-| Projeto | Descrição |
-| --- | --- |
-| [**orbit4ee**](https://github.com/joaosiqueira/orbit4ee) | Transforma o Code Editor do Earth Engine num ambiente moderno: temas, abas, navegadores, legendas, ferramentas de medição, gráficos e gestão de tarefas. |
-| [**mapbiomas-trajectories-paper**](https://github.com/joaosiqueira/mapbiomas-trajectories-paper) | Código e dashboard no GEE do artigo *Beyond Net Change*: quatro décadas de trajetórias de uso e cobertura da terra no Brasil (MapBiomas Coleção 10, 1985–2024). |
-| [**gee-monthly-mosaic**](https://github.com/joaosiqueira/gee-monthly-mosaic) | Mosaicos mensais do Sentinel-2 sem nuvens via Earth Engine, prontos para consumir no frontend. |
-| [**lidar-spot-tests**](https://github.com/joaosiqueira/lidar-spot-tests) | Conversão de LiDAR (LAZ → COPC, 3D Tiles e Potree) em VMs spot do Compute Engine, com retomada após interrupção e custo medido. |
-| [**arquitetura-claude-blender**](https://github.com/joaosiqueira/arquitetura-claude-blender) | Laboratório de arquitetura e interiores com Claude e Blender: do texto ao BIM, com 3D navegável e estudo de sol no navegador. |
-| [**parawara**](https://github.com/joaosiqueira/parawara) | Fonte display com grafismos (gregas, triângulos, filetes e pontos), sob a SIL OFL 1.1. |
-
-### 🧰 Ferramentas
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
-![Google Earth Engine](https://img.shields.io/badge/Earth%20Engine-4285F4?style=flat-square&logo=googleearth&logoColor=white)
-![Google Cloud](https://img.shields.io/badge/Google%20Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![BigQuery](https://img.shields.io/badge/BigQuery-669DF6?style=flat-square&logo=googlebigquery&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![MapLibre](https://img.shields.io/badge/MapLibre-396CB2?style=flat-square&logo=maplibre&logoColor=white)
-![QGIS](https://img.shields.io/badge/QGIS-589632?style=flat-square&logo=qgis&logoColor=white)
-![Blender](https://img.shields.io/badge/Blender-F5792A?style=flat-square&logo=blender&logoColor=white)
-
-### 📊 Estatísticas
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-projetos-dark.svg">
+  <img src="assets/section-projetos-light.svg" width="100%" alt="Em destaque">
+</picture>
 
 <p>
-  <a href="https://github.com/joaosiqueira">
-    <img height="170" src="https://github-readme-stats.vercel.app/api?username=joaosiqueira&show_icons=true&include_all_commits=true&count_private=true&theme=vue-dark&hide_border=true" alt="Estatísticas do GitHub de João Siqueira" />
-  </a>
-  <a href="https://github.com/joaosiqueira">
-    <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=joaosiqueira&layout=compact&langs_count=8&theme=vue-dark&hide_border=true" alt="Linguagens mais usadas" />
-  </a>
+  <a href="https://github.com/joaosiqueira/orbit4ee"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-orbit-dark.svg">
+    <img src="assets/card-orbit-light.svg" width="49%" alt="Orbit for Earth Engine: transforma o Code Editor do Earth Engine num ambiente moderno.">
+  </picture></a>
+  <a href="https://github.com/joaosiqueira/mapbiomas-trajectories-paper"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/card-trajectories-dark.svg">
+    <img src="assets/card-trajectories-light.svg" width="49%" alt="Trajetórias de uso da terra: quatro décadas de mudança no Brasil com o MapBiomas Coleção 10.">
+  </picture></a>
 </p>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-stack-dark.svg">
+  <img src="assets/section-stack-light.svg" width="100%" alt="Ferramentas">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img src="assets/stack-light.svg" width="100%" alt="Earth Engine, Sentinel-2, Landsat, MapBiomas, Cloud Storage, BigQuery, Compute Engine, COG, STAC, Python, TypeScript, JavaScript, SQL, NestJS, React, MapLibre, PostgreSQL, PDAL, COPC, 3D Tiles, Potree, Blender">
+</picture>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-stats-dark.svg">
+  <img src="assets/section-stats-light.svg" width="100%" alt="No GitHub">
+</picture>
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=joaosiqueira&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&hide_title=true&bg_color=00000000&text_color=e6edf3&icon_color=3fb950&title_color=e6edf3">
+    <img height="150" src="https://github-readme-stats.vercel.app/api?username=joaosiqueira&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&hide_title=true&bg_color=00000000&text_color=1f2328&icon_color=1a7f37&title_color=1f2328" alt="Estatísticas do GitHub">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=joaosiqueira&layout=compact&langs_count=8&hide_border=true&hide_title=true&bg_color=00000000&text_color=e6edf3">
+    <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=joaosiqueira&layout=compact&langs_count=8&hide_border=true&hide_title=true&bg_color=00000000&text_color=1f2328" alt="Linguagens mais usadas">
+  </picture>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+  <img src="assets/footer-light.svg" width="100%" alt="Belém do Pará, onde o Guamá encontra a baía do Guajará">
+</picture>
